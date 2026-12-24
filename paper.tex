@@ -1,0 +1,380 @@
+% The ascending-descending order of a sequential jury is not always the best one. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The ascending-descending order of a sequential jury is not always the best one}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{conjecture}{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\EE}{\mathrm E}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The best order of a sequential jury]{The ascending-descending order of a sequential jury\\ is not always the best one}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{91B12, 91B14, 60C05}
+\keywords{sequential voting, jury theorem, voting order, herding, reliability of a verdict}
+
+\begin{document}
+
+\begin{abstract}
+Alpern and Chen (2022) study juries of odd size $n$ that vote one after the other in public on two alternatives. Every juror
+has an ability in $[0,1]$ and a private signal, and votes for the alternative that is more likely given this signal and the
+earlier votes. For three jurors they proved that the majority is most often right if the juror of median ability votes first,
+then the ablest one, then the weakest one. For every odd $n$ and distinct abilities they conjectured that the
+ascending-descending order is best: first the $(n+1)/2$ ablest jurors in increasing order, then the others in decreasing order.
+We show that this is false for every odd $n\ge5$. For five jurors with the abilities $1/5,1/4,3/10,7/20,2/5$ the verdict becomes
+more reliable if the median juror and the next weaker one change places. For $n\ge7$ it is enough that the $(n+1)/2$ ablest
+jurors have small and nearly equal abilities and the others much smaller ones; then the two ablest jurors should change
+places. The proofs use a recursion for the margin between the alternatives, which becomes a simple random walk for small
+abilities. The loss is small: in a numerical search it was at most $0.0003$ for five and $0.0011$ for seven jurors.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The model}
+
+A jury has to decide between two alternatives $A$ and $B$. One of them is right, and each is right with probability $\frac12$.
+The jury has an odd number $n$ of members. Each of them has an \emph{ability} $a\in[0,1]$, which is known to all, and receives
+a private signal $s\in[-1,1]$. The signal has the density $(1+as)/2$ if $A$ is right and $(1-as)/2$ if $B$ is right. Given the
+right alternative, the signals are independent. The jurors vote one after the other in public. Everybody votes for the
+alternative that is more likely to be right, given the own signal and all earlier votes. The verdict is the majority of the
+votes. The \emph{reliability} of a voting order is the probability that the verdict is right. This is the model of Alpern and
+Chen \cite{AC}. They call this way of voting honest, since the jurors do not think about the effect of their votes on the
+verdict. The question who should speak first in such a group goes back at least to Ottaviani and S{\o}rensen \cite{OS}.
+
+For example, let three jurors of abilities $\frac12$, $\frac34$, $\frac14$ vote in this order. The first one votes for $A$ if
+the signal is positive, and is right with probability $\frac12+\frac18=\frac58$. Suppose that the first vote is for $A$. Now $A$ is
+right with probability $\frac58$, and the second juror votes for $B$ only if the signal is below $-\frac13$. If this happens, then
+$A$ is right with probability $\frac5{14}$ only. The third juror has too little ability to compensate this and votes for $B$ for
+every signal. This is called \emph{herding}. So the verdict is always the vote of the second juror. The reliability is
+$\frac{17}{24}\approx0.7083$. The orders $(\frac34,\frac12,\frac14)$, $(\frac14,\frac34,\frac12)$, $(\frac34,\frac14,\frac12)$,
+$(\frac14,\frac12,\frac34)$, $(\frac12,\frac14,\frac34)$ have the reliabilities $0.6985$, $0.6984$, $0.6875$, $0.6698$,
+$0.6250$.
+
+\subsection{The conjecture}
+
+Alpern and Chen proved that for three jurors of different positive abilities the only best order is the one of the example: the juror of
+median ability votes first, then the ablest one, then the weakest one \cite[Theorem 2]{AC}. They also proved that for every odd $n$
+there is a best order in which the last two jurors vote in decreasing order of ability \cite[Theorem 1]{AC}. For
+$n=2h+1$ jurors with abilities $a_1<a_2<\dots<a_n$ they define the \emph{ascending-descending order}
+\[
+  (a_{h+1},a_{h+2},\dots,a_n,\;a_h,a_{h-1},\dots,a_1).
+\]
+For $n=3$ this is the order above.
+
+\begin{conjecture}[Alpern and Chen {\cite[Conjecture 1]{AC}}]
+For every odd $n$ and every set of $n$ distinct abilities no order is more reliable than the ascending-descending order.
+\end{conjecture}
+
+As evidence they simulated the $60$ orders of the abilities $0.1,0.3,0.5,0.7,0.9$ in which the last two jurors vote in decreasing
+order. For $n=7$ they simulated $500$ random juries, each in the ascending-descending order and in one random order. They added
+that this search for counterexamples was not exhaustive.
+
+Two theses by coauthors of Alpern and Chen contain results on five jurors in other models. In the sealed card model the signals are cards drawn
+from a deck and the abilities are numbers of cards \cite{ACLP}. There the ascending-descending order is not among the five orders with the highest average reliability for
+decks of $12$ to $30$ cards \cite[Section 3.3]{Pan}, \cite[Section 4.6]{Lee}. If every juror knows
+only the last vote and not the earlier ones, then in a simulation it was the best order for $44$ percent of random juries of five \cite[Section
+5.3]{Pan}. We know of no earlier result that decides the conjecture for some $n\ge5$.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:five}
+\begin{enumerate}
+\item[(a)] For five jurors with the abilities $\frac15,\frac14,\frac3{10},\frac7{20},\frac25$ the order
+$(\frac14,\frac7{20},\frac25,\frac3{10},\frac15)$ has the reliability $0.634609\dots$, and the ascending-descending order
+$(\frac3{10},\frac7{20},\frac25,\frac14,\frac15)$ has the reliability $0.634534\dots$.
+\item[(b)] Let $\varepsilon>0$ be small enough. For the abilities $4\varepsilon,5\varepsilon,6\varepsilon,7\varepsilon,8\varepsilon$
+the order $(5\varepsilon,7\varepsilon,8\varepsilon,6\varepsilon,4\varepsilon)$ is more reliable than the ascending-descending order
+$(6\varepsilon,7\varepsilon,8\varepsilon,5\varepsilon,4\varepsilon)$.
+\end{enumerate}
+\end{theorem}
+
+The jury in (a) is the case $\varepsilon=\frac1{20}$ of (b). In the better order the median juror and the next weaker one have changed
+places. So it is not always best that the juror of median ability votes first.
+
+\begin{theorem}\label{thm:seven}
+Let $n=2h+1\ge7$. There is a nonempty open set of vectors of $n$ distinct abilities for which the ascending-descending order becomes more
+reliable if the two ablest jurors change places.
+\end{theorem}
+
+Hence the conjecture is true for $n=3$ and false for every odd $n\ge5$. The reliability is a continuous function of positive
+abilities, so the order in Theorem~\ref{thm:five} is better for an open set of juries too.
+
+Part (a) is a computation with fractions, see Table~\ref{tab:exact}. Part (b) and Theorem~\ref{thm:seven} have proofs that can be checked by hand. We do
+not want to discourage the use of the ascending-descending order. In all our examples it loses very little, see
+Section~\ref{sec:search}.
+
+\section{The margin}\label{sec:margin}
+
+After some votes let $A$ be right with probability $\theta$. The \emph{margin} is $m=\theta-(1-\theta)=2\theta-1$. It is
+positive if $A$ is more likely, and $0$ at the beginning.
+
+\begin{lemma}\label{lem:margin}
+Let $m$ be the margin before the vote of a juror of ability $a>0$.
+\begin{enumerate}
+\item[(a)] If $|m|<a$, then the juror votes for $A$ with probability $\dfrac{(a+m)(2+am-m^2)}{4a}$, and then the margin is
+$\dfrac{m+a}{2+am-m^2}$. The juror votes for $B$ with probability $\dfrac{(a-m)(2-am-m^2)}{4a}$, and then the margin is
+$\dfrac{m-a}{2-am-m^2}$.
+\item[(b)] If $|m|\ge a$, then the juror votes for $A$ if $m>0$ and for $B$ if $m<0$, and the margin does not change.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+With the signal $s$ the juror votes for $A$ if $(1+m)(1+as)\ge(1-m)(1-as)$, which means $as\ge-m$. If $|m|\ge a$, this holds for all $s$ or for
+no $s$, apart from an event of probability $0$, and the vote gives no information. Let $|m|<a$ and $t=-m/a$. The probability of a vote for $A$ is
+\[
+  \int_t^1\frac{1+as}2\,ds=\frac{(a+m)(2+a-m)}{4a}\ \text{ if $A$ is right,}\qquad
+  \int_t^1\frac{1-as}2\,ds=\frac{(a+m)(2-a+m)}{4a}\ \text{ if $B$ is right.}
+\]
+We multiply these numbers by $(1+m)/2$ and $(1-m)/2$. The sum of the products is $(a+m)(2+am-m^2)/(4a)$, the difference is $(a+m)^2/(4a)$, and the new margin is
+the difference divided by the sum. A vote for $B$ is the same with $-m$ in place of $m$.
+\end{proof}
+
+\begin{lemma}\label{lem:reliability}
+Let $M$ be the margin at the moment when one alternative gets its $(h+1)$st vote. Then the reliability is $\frac12(1+\EE|M|)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:margin} the margin after a vote is positive if the vote was for $A$ and negative if it was for $B$. The last vote before the decision is for
+the winning alternative. So the verdict is the alternative that is more likely to be right, and it is right with probability $(1+|M|)/2$.
+\end{proof}
+
+\section{Small abilities}\label{sec:small}
+
+Let the abilities in voting order be $\varepsilon b_1,\varepsilon b_2,\dots$ with fixed positive numbers $b_i$ and a small $\varepsilon$. We write the margin
+after $i$ votes as $\frac\varepsilon2L_i$. In the limit $\varepsilon\to0$ Lemma~\ref{lem:margin} turns into the following rule for a random walk. It starts at $L_0=0$. If
+$|L_{i-1}|<2b_i$, then
+\begin{equation}\label{eq:walk}
+\begin{aligned}
+  L_i&=\tfrac12L_{i-1}+b_i\ \text{ with probability }\ \frac{|L_i|}{2b_i}\quad\text{(vote for $A$)},\\
+  L_i&=\tfrac12L_{i-1}-b_i\ \text{ with probability }\ \frac{|L_i|}{2b_i}\quad\text{(vote for $B$)}.
+\end{aligned}
+\end{equation}
+If $|L_{i-1}|\ge2b_i$, then $L_i=L_{i-1}$, and the vote follows the sign of $L_{i-1}$. Let $W(b_1,\dots,b_n)$ be the mean of $|L|$ at the moment when one alternative gets its $(h+1)$st vote.
+
+\begin{lemma}\label{lem:limit}
+For $\varepsilon\to0$ the reliability of the order $(\varepsilon b_1,\dots,\varepsilon b_n)$ is $\frac12+\frac\varepsilon4W(b_1,\dots,b_n)+O(\varepsilon^3)$.
+\end{lemma}
+
+\begin{proof}
+Put $a=\varepsilon b$ and $m=\frac\varepsilon2L$ in Lemma~\ref{lem:margin}(a). The terms $am$ and $m^2$ are of the order $\varepsilon^2$, so the probabilities and the values of $2m/\varepsilon$ differ from
+those in \eqref{eq:walk} by $O(\varepsilon^2)$. If $|L_{i-1}|=2b_i$, then the first rule gives $L_i=L_{i-1}$ with probability $1$, as the second one does. So the rules fit together at the boundary between them, the mean of $|L|$ at the decision is a
+Lipschitz continuous function of the value at every step, and the errors remain $O(\varepsilon^2)$ after $n$ steps. Now apply Lemma~\ref{lem:reliability}.
+\end{proof}
+
+\begin{lemma}\label{lem:closed}
+Suppose that $k$ jurors vote according to \eqref{eq:walk} and nobody follows, that is, $|L_{i-1}|<2b_i$ for all $i\le k$ in all cases. Then
+\[
+  \EE|L_k|=b_k+\frac1{4b_k}\sum_{i=1}^{k-1}\Bigl(\frac34\Bigr)^{k-1-i}b_i^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $L=L_{i-1}$ and $b=b_i$. Given $L$, the mean of $|L_i|$ is $\frac1{2b}\bigl((b+\frac L2)^2+(b-\frac L2)^2\bigr)=b+\frac{L^2}{4b}$, and the mean of $L_i^2$ is
+$\frac1{2b}\bigl((b+\frac L2)^3+(b-\frac L2)^3\bigr)=b^2+\frac34L^2$. The second formula and $L_0=0$ give $\EE L_{k-1}^2=\sum_{i=1}^{k-1}(\frac34)^{k-1-i}b_i^2$. Insert this in the first one for $i=k$.
+\end{proof}
+
+\section{Five jurors}\label{sec:five}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}\textup{(b)}]
+By Lemma~\ref{lem:limit} it is enough to show that $W(5,7,8,6,4)>W(6,7,8,5,4)$. By symmetry we may assume that the first vote is for $A$. Table~\ref{tab:walk} lists all records up to the
+decision. In each row the values of $L$ follow from \eqref{eq:walk}: halve the last value and add or subtract the next number $b$. The probability $p$ of a record, given that the first vote is for $A$, is the product of the numbers $|L_i|/(2b_i)$
+for $i\ge2$, and a juror who follows contributes no factor. In the order $(6,7,8,5,4)$ the fourth juror follows after the votes $ABB$, because $|{-10}|=2\cdot5$. Adding the products $p\,|L|$ we get
+\[
+  W(6,7,8,5,4)=\frac{311071}{28672}=10.8492\dots,\qquad W(5,7,8,6,4)=\frac{273408343}{25165824}=10.8642\dots. \qedhere
+\]
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l@{\quad}llr@{\qquad}llr@{}}
+\toprule
+& \multicolumn{3}{c}{order $(6,7,8,5,4)$} & \multicolumn{3}{c}{order $(5,7,8,6,4)$}\\
+\cmidrule(r{1.6em}){2-4}\cmidrule{5-7}
+votes & $L_1,L_2,\dots$ & $p$ & $p\,|L|$ & $L_1,L_2,\dots$ & $p$ & $p\,|L|$\\
+\midrule
+$AAA$ & $6,10,13$ & $0.580357$ & $7.544643$ & $5,\frac{19}2,\frac{51}4$ & $0.540737$ & $6.894392$\\
+$AABA$ & $6,10,-3,\frac72$ & $0.046875$ & $0.164063$ & $5,\frac{19}2,-\frac{13}4,\frac{35}8$ & $0.050252$ & $0.219854$\\
+$AABBA$ & $6,10,-3,-\frac{13}2,\frac34$ & $0.008161$ & $0.006121$ & $5,\frac{19}2,-\frac{13}4,-\frac{61}8,\frac3{16}$ & $0.002053$ & $0.000385$\\
+$AABBB$ & $6,10,-3,-\frac{13}2,-\frac{29}4$ & $0.078892$ & $0.571969$ & $5,\frac{19}2,-\frac{13}4,-\frac{61}8,-\frac{125}{16}$ & $0.085530$ & $0.668202$\\
+$ABAA$ & $6,-4,6,8$ & $0.085714$ & $0.685714$ & $5,-\frac92,\frac{23}4,\frac{71}8$ & $0.085432$ & $0.758207$\\
+$ABABA$ & $6,-4,6,-2,3$ & $0.008036$ & $0.024107$ & $5,-\frac92,\frac{23}4,-\frac{25}8,\frac{39}{16}$ & $0.009165$ & $0.022341$\\
+$ABABB$ & $6,-4,6,-2,-5$ & $0.013393$ & $0.066964$ & $5,-\frac92,\frac{23}4,-\frac{25}8,-\frac{89}{16}$ & $0.020916$ & $0.116346$\\
+$ABBAA$ & does not occur & & & $5,-\frac92,-\frac{41}4,\frac78,\frac{71}{16}$ & $0.008328$ & $0.036957$\\
+$ABBAB$ & does not occur & & & $5,-\frac92,-\frac{41}4,\frac78,-\frac{57}{16}$ & $0.006686$ & $0.023820$\\
+$ABBB$ & $6,-4,-10,-10$ & $0.178571$ & $1.785714$ & $5,-\frac92,-\frac{41}4,-\frac{89}8$ & $0.190900$ & $2.123768$\\
+\midrule
+sum & & $1$ & $10.849295$ & & $1$ & $10.864271$\\
+\bottomrule
+\end{tabular}
+\caption{The random walk for small abilities in the ratio $4:5:6:7:8$. The last value in each row is the value at the decision. All numbers are rounded.}
+\label{tab:walk}
+\end{table}
+
+For Theorem~\ref{thm:five}(a) one uses the exact rule of Lemma~\ref{lem:margin} in the same way. Table~\ref{tab:exact} has the result. The products $p\,|M|$ add up to $0.134535$ for the ascending-descending order and to $0.134610$ for the other one. The
+other half of the records, which begin with $B$, gives the same sums. So by Lemma~\ref{lem:reliability} the reliabilities are $0.634535$ and $0.634610$. The rounding errors are much smaller than the difference, and the program \file{verify.py} computes
+the two reliabilities as fractions (they are in the file \file{data.json}). According to this program, the better order in Theorem~\ref{thm:five}(a) is the best of all $120$ orders, and the ascending-descending order is the second best.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l@{\qquad}ccc@{\qquad\quad}ccc@{}}
+\toprule
+& \multicolumn{3}{c}{order $(\frac3{10},\frac7{20},\frac25,\frac14,\frac15)$} & \multicolumn{3}{c}{order $(\frac14,\frac7{20},\frac25,\frac3{10},\frac15)$}\\
+\cmidrule(r{2.4em}){2-4}\cmidrule{5-7}
+votes & $p$ & $|M|$ & $p\,|M|$ & $p$ & $|M|$ & $p\,|M|$\\
+\midrule
+$AAA$ & $0.298400$ & $0.317150$ & $0.094638$ & $0.278049$ & $0.311064$ & $0.086491$\\
+$AABA$ & $0.021049$ & $0.084429$ & $0.001777$ & $0.022749$ & $0.107094$ & $0.002436$\\
+$AABBA$ & $0.003591$ & $0.017739$ & $0.000064$ & $0.000733$ & $0.003661$ & $0.000003$\\
+$AABBB$ & $0.039460$ & $0.182278$ & $0.007193$ & $0.042526$ & $0.196344$ & $0.008350$\\
+$ABAA$ & $0.040147$ & $0.199530$ & $0.008010$ & $0.040414$ & $0.220722$ & $0.008920$\\
+$ABABA$ & $0.003496$ & $0.075212$ & $0.000263$ & $0.003966$ & $0.060981$ & $0.000242$\\
+$ABABB$ & $0.005918$ & $0.124793$ & $0.000739$ & $0.009335$ & $0.139030$ & $0.001298$\\
+$ABBAA$ & $0.000155$ & $0.100488$ & $0.000016$ & $0.004124$ & $0.112181$ & $0.000463$\\
+$ABBAB$ & $0.000153$ & $0.099512$ & $0.000015$ & $0.003196$ & $0.087820$ & $0.000281$\\
+$ABBB$ & $0.087631$ & $0.249008$ & $0.021821$ & $0.094908$ & $0.275282$ & $0.026127$\\
+\midrule
+sum & $0.5$ & & $0.134535$ & $0.5$ & & $0.134610$\\
+\bottomrule
+\end{tabular}
+\caption{Theorem~\ref{thm:five}(a). The probabilities $p$ of the records that begin with $A$, and the margins $|M|$ at the decision, rounded.}
+\label{tab:exact}
+\end{table}
+
+\section{Seven or more jurors}\label{sec:seven}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+Let $k=h+1\ge4$. We choose numbers $b_1<b_2<\dots<b_k=1$ with $b_1>1-2^{-k}$. Let the $k$ ablest jurors have the abilities $\varepsilon b_1,\dots,\varepsilon b_k$, and let the $h$ other ones be so
+weak that they always follow if they vote after the $k$ ablest. We shall see that this is possible. We compare the ascending-descending order with the order in which the two ablest jurors have changed places. In both orders the $k$ ablest jurors vote first.
+
+Consider the walk \eqref{eq:walk} for these $k$ jurors. We have $|L_i|\le1+\frac12+\dots+2^{1-i}=2-2^{1-i}$, and for $i\le k-1$ this is less than $2b_1$. So
+nobody follows among the $k$ ablest jurors, and all values $L_1,\dots,L_k$ are different from $0$. For small $\varepsilon$ the same is true for the margins. Now let the weak jurors have distinct positive abilities that are smaller than the absolute values of all
+possible margins after $k$ votes. Then they follow, and the margin stays as it is. The alternative favored by the margin has the vote of the $k$th juror and gets the votes of the $h=k-1$ weak jurors, as far as they are needed. So it
+wins. By Lemma~\ref{lem:reliability}, and as in the proof of Lemma~\ref{lem:limit}, the reliability is $\frac12+\frac\varepsilon4\EE|L_k|+O(\varepsilon^3)$.
+
+Let $x=b_{k-1}$, $y=b_k$ and $Q=\sum_{i=1}^{k-2}(\frac34)^{k-1-i}b_i^2$. By Lemma~\ref{lem:closed}, $\EE|L_k|$ is $y+\frac{x^2+Q}{4y}$ for the ascending-descending order and $x+\frac{y^2+Q}{4x}$ for the other one. The second number minus the first one is
+\begin{equation}\label{eq:gain}
+  (y-x)\Bigl(\frac{x^2+xy+y^2+Q}{4xy}-1\Bigr).
+\end{equation}
+If all $b_i$ tend to $1$, then $Q$ tends to $\sum_{i=1}^{k-2}(\frac34)^i=3-4(\frac34)^{k-1}$, and the second factor tends to
+\[
+  \frac{6-4(\frac34)^{k-1}}4-1=\frac12-\Bigl(\frac34\Bigr)^{k-1}\ge\frac12-\frac{27}{64}>0 .
+\]
+So \eqref{eq:gain} is positive if the $b_i$ are close enough to $1$, and then the exchange makes the order more reliable for small $\varepsilon$. By continuity this holds for an open set of ability vectors.
+\end{proof}
+
+The reason is easy to state. Up to the common factor $\frac\varepsilon4$, a small gain in the ability of the last of $k$ equally able jurors is worth $(\frac34)^{k-1}$, and for the juror before it is worth $\frac12$. For $k=3$ the first number is larger, for $k\ge4$ the second
+one. An example for $n=7$ are the abilities $0.001$, $0.002$, $0.003$, $0.30$, $0.31$, $0.32$, $0.33$. The exchange of the two ablest jurors increases the reliability from $0.624503\dots$ to $0.624535\dots$.
+
+\subsection*{Nearly equal abilities}
+
+One can also ask what happens if all $n$ abilities are small and nearly equal. Let $D_i$ be the derivative of $W$ with respect to $b_i$ at $b=(1,\dots,1)$. It exists, because
+$|L_i|<2$ in the walk with $b=(1,\dots,1)$. Let the abilities be $\varepsilon(1+\delta x_i)$ with distinct $x_i$. If $\delta$ is small, and $\varepsilon$ is small enough depending on $\delta$, then the best order puts the ablest juror at the position with the largest
+derivative, the next one at the position with the second largest derivative, and so on. Table~\ref{tab:equal} shows the derivatives. For $n=5$ we get the ascending-descending order again. For $n=7$, $9$ and $11$ the position right after the
+middle one is more important than the first one, and the ascending-descending order is not optimal for these juries.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+$n$ & derivatives $D_1,\dots,D_n$ & positions from the ablest juror to the weakest\\
+\midrule
+$3$ & $0.453,0.703,0.234$ & $2,1,3$\\
+$5$ & $0.263,0.422,0.596,0.240,0.091$ & $3,2,1,4,5$\\
+$7$ & $0.163,0.262,0.404,0.543,0.228,0.109,0.041$ & $4,3,2,5,1,6,7$\\
+$9$ & $0.104,0.165,0.260,0.393,0.515,0.215,0.111,0.055,0.020$ & $5,4,3,6,2,7,1,8,9$\\
+$11$ & $0.066,0.105,0.167,0.259,0.386,0.499,0.205,0.109,0.060,0.030,0.010$ & $6,5,4,7,3,8,2,1,9,10,11$\\
+\bottomrule
+\end{tabular}
+\caption{The best order for small and nearly equal abilities. The derivatives were computed as fractions and are rounded here.}
+\label{tab:equal}
+\end{table}
+
+\section{How often and how much}\label{sec:search}
+
+The numbers in this section come from numerical searches in floating point, unless something else is said. They are observations and not theorems.
+
+For random juries with independent abilities, uniform in $[0,1]$, we compared the ascending-descending order with other orders. Table~\ref{tab:search} shows how often it is not optimal, and the largest difference to a better order that a local search over the abilities found.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrlll@{}}
+\toprule
+$n$ & random juries & compared with & not optimal & largest difference found\\
+\midrule
+$5$ & $1{,}000{,}000$ & all orders & $0.17$ percent & $0.00026$\\
+$7$ & $18{,}000$ & all orders & $5.5$ percent & $0.00103$\\
+$9$ & $20{,}000$ & repeated exchanges of two jurors & at least $13.9$ percent & $0.0019$\\
+\bottomrule
+\end{tabular}
+\caption{Results of the numerical search.}
+\label{tab:search}
+\end{table}
+
+The largest differences occurred near the abilities $0.183,0.234,0.292,0.292,0.398$ for $n=5$, and near $0.244,0.244,0.315,0.457,0.457,0.457,0.570$ for $n=7$. For five jurors the loss was never more than $0.03$ percentage points. This may
+explain why the simulations in \cite{AC} did not show the effect.
+
+Simple examples are rare for $n=5$. The ascending-descending order is optimal for all sets of five distinct multiples of $\frac1{15}$ in $(0,1]$, and for all sets of five distinct multiples of $\frac1{16}$ except $\frac4{16},\frac5{16},\frac6{16},\frac7{16},\frac8{16}$. For $n\ge7$ they are easy to
+find. Take the abilities $\frac1{20},\frac2{20},\dots,\frac n{20}$. In units of $\frac1{20}$, the order $(3,5,6,7,4,2,1)$ has the reliability $0.617412$ and the ascending-descending order $0.617282$. For $n=9$ the
+order $(4,6,7,8,9,5,3,2,1)$ has $0.659793$ against $0.659494$, and for $n=11$ the order $(5,6,8,9,10,11,7,4,3,2,1)$ has $0.703322$ against $0.702862$. These six values were computed as fractions.
+
+A weaker conjecture would be that some order that first increases and then decreases is always optimal. For $n=7$ this is false too. For the abilities $19,20,21,22,39,40,49$ in units of $\frac1{50}$ the order $(22,39,40,49,20,21,19)$ is better than all $64$ orders of
+this shape. The difference is only $6\cdot10^{-6}$; it was checked with fractions.
+
+Our exact values for the nine orders in Table~2 of \cite{AC} agree with the simulated ones to within $0.1$ percentage points. For the increasing order of the same abilities we get $0.7039$, while \cite{AC} reports $71.5$ percent.
+
+\section{Programs}
+
+Two programs accompany this paper. They are written in Python, need no other packages, share no code, and run for less than a minute. They compute with fractions, except where many orders are compared. The program \file{verify.py} integrates the densities of the model directly. It
+reproduces the formula and the theorem of \cite{AC} for three jurors, computes the reliabilities of all $120$ orders for Theorem~\ref{thm:five}(a) and the numbers in Tables~\ref{tab:walk} and~\ref{tab:exact}, and checks the examples in Sections~\ref{sec:seven} and~\ref{sec:search}. The program
+\file{second\_check.py} uses the distribution functions and the rule for the thresholds that are printed in \cite{AC}, sums over all $2^n$ voting records, and gets the same values. It also checks Lemmas~\ref{lem:margin}, \ref{lem:reliability} and~\ref{lem:closed}, the inequality at the end of the proof of
+Theorem~\ref{thm:seven}, and Table~\ref{tab:equal}. The programs for the random juries and for the search of the largest differences are not included.
+
+\section{Open questions}
+
+For five jurors of abilities $a_1<\dots<a_5$, is one of the two orders $(a_3,a_4,a_5,a_2,a_1)$ and $(a_2,a_4,a_5,a_3,a_1)$ always optimal? This was the case for all $1{,}000{,}000$ random juries. Is there for every odd $n$ an optimal order in which the weakest juror votes
+last? We found no exception. How large can the difference between the best order and the ascending-descending order become when $n$ grows?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AC}
+S. Alpern and B. Chen, Optimizing voting order on sequential juries: a median voter theorem and beyond, \emph{Soc. Choice Welf.} \textbf{58} (2022), 527-565. \href{https://doi.org/10.1007/s00355-021-01370-7}{doi:10.1007/s00355-021-01370-7}, \href{https://arxiv.org/abs/2006.14045v2}{arXiv:2006.14045v2}.
+
+\bibitem{ACLP}
+S. Alpern, B. Chen, V. Lee, and C. Pan, Optimizing voting order on sequential juries: a sealed card model, SSRN preprint, 2021. \href{https://doi.org/10.2139/ssrn.3761745}{doi:10.2139/ssrn.3761745}.
+
+\bibitem{Lee}
+V. Lee, \emph{Three essays on sequential learning in search-pursuit games and jury voting problems}, Ph.D. thesis, University of Warwick, 2021. \href{https://doi.org/10.82444/warw.33822985}{doi:10.82444/warw.33822985}.
+
+\bibitem{OS}
+M. Ottaviani and P. S{\o}rensen, Information aggregation in debate: who should speak first?, \emph{J. Public Econ.} \textbf{81} (2001), 393-421. \href{https://doi.org/10.1016/S0047-2727(00)00119-5}{doi:10.1016/S0047-2727(00)00119-5}.
+
+\bibitem{Pan}
+C. Pan, \emph{Optimal voting order under sequential voting schemes}, Ph.D. thesis, University of Warwick, 2021. \href{https://doi.org/10.82444/warw.33836572}{doi:10.82444/warw.33836572}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The ascending-descending order of a sequential jury is not always the best one"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Alpern and Chen conjectured that a jury of odd size that votes one after the other in public is most often right
+  if it votes in the ascending-descending order of abilities. This repository has a paper that shows that this is
+  false for every odd size from five on, and two programs that check the counterexamples and the steps of the
+  proofs. Not peer reviewed. The programs and the data are under the MIT License. The paper and the text are under
+  the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - sequential voting
+  - jury theorem
+  - voting order
+  - herding

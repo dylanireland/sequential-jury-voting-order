@@ -1,0 +1,31 @@
+{
+  "source": "S. Alpern and B. Chen, Optimizing voting order on sequential juries: a median voter theorem and beyond, arXiv:2006.14045v2",
+  "meaning": "table2: numbers of right verdicts in 1000000 simulated trials in Table 2 of the source, for orders of the abilities 0.1, 0.3, 0.5, 0.7, 0.9. five: Theorem 1.1 (a). walk: Theorem 1.1 (b), abilities eps*(4,5,6,7,8) for eps -> 0, values of the mean of |L| at the decision. larger: juries for Theorem 1.2; the better order arises from the ascending-descending order by exchanging the two ablest jurors. spaced: abilities 1/20, 2/20, ..., n/20, the better order in units of 1/20. shape: a jury of seven, in units of 1/50, for which no order that first increases and then decreases is optimal. equal: Table 3, derivatives at equal small abilities for the positions 1, ..., n, and the positions from the largest derivative to the smallest.",
+  "table2": {"57931": 770199, "75931": 766450, "17953": 762953, "73951": 762488, "79153": 762437, "59731": 762326, "79531": 762186, "79351": 761472, "71953": 761321},
+  "five": {
+    "abilities": ["1/5", "1/4", "3/10", "7/20", "2/5"],
+    "better": ["1/4", "7/20", "2/5", "3/10", "1/5"],
+    "reliability_ado": "50318131307820284742476518457696875201962707304959465893712802439/79299257205575596047184054038771141827270874503589461399804800000",
+    "reliability_better": "19157520194702638362121637527994672522725996786952559937135625569339372707/30187883997484875030428527728232342079450801099941161271385585226695680000"
+  },
+  "walk": {"ado": [6, 7, 8, 5, 4], "better": [5, 7, 8, 6, 4], "value_ado": "311071/28672", "value_better": "273408343/25165824"},
+  "larger": [
+    {"abilities": ["1/1000", "2/1000", "3/1000", "30/100", "31/100", "32/100", "33/100"]},
+    {"abilities": ["1/1000", "2/1000", "3/1000", "4/1000", "30/100", "31/100", "32/100", "33/100", "34/100"]},
+    {"abilities": ["1/1000", "2/1000", "3/1000", "4/1000", "5/1000", "30/100", "31/100", "32/100", "33/100", "34/100", "35/100"]},
+    {"abilities": ["1/1000", "2/1000", "3/1000", "4/1000", "5/1000", "6/1000", "30/100", "31/100", "32/100", "33/100", "34/100", "35/100", "36/100"]}
+  ],
+  "spaced": [
+    {"n": 7, "better": [3, 5, 6, 7, 4, 2, 1]},
+    {"n": 9, "better": [4, 6, 7, 8, 9, 5, 3, 2, 1]},
+    {"n": 11, "better": [5, 6, 8, 9, 10, 11, 7, 4, 3, 2, 1]}
+  ],
+  "shape": {"units": 50, "order": [22, 39, 40, 49, 20, 21, 19]},
+  "equal": {
+    "3": {"derivatives": ["0.4531", "0.7031", "0.2344"], "ranking": [2, 1, 3]},
+    "5": {"derivatives": ["0.2627", "0.4217", "0.5955", "0.2405", "0.0908"], "ranking": [3, 2, 1, 4, 5]},
+    "7": {"derivatives": ["0.1630", "0.2617", "0.4037", "0.5430", "0.2277", "0.1090", "0.0407"], "ranking": [4, 3, 2, 5, 1, 6, 7]},
+    "9": {"derivatives": ["0.1036", "0.1654", "0.2604", "0.3928", "0.5147", "0.2147", "0.1109", "0.0554", "0.0196"], "ranking": [5, 4, 3, 6, 2, 7, 1, 8, 9]},
+    "11": {"derivatives": ["0.0664", "0.1053", "0.1665", "0.2594", "0.3862", "0.4987", "0.2049", "0.1085", "0.0595", "0.0299", "0.0098"], "ranking": [6, 5, 4, 7, 3, 8, 2, 1, 9, 10, 11]}
+  }
+}
