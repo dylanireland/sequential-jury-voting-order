@@ -77,7 +77,7 @@ compares thousands of orders. With `python3 verify.py tables` it also prints the
 
 This takes about ten seconds and shares no code with the first program. It uses the formulas in the paper of
 Alpern and Chen, goes through all possible records of votes, and gets the same values. It also tests the steps of
-the proof. The exact fractions are in [data.json](data.json). Both programs run on GitHub after every change.
+the proof. The exact fractions are in [data.json](data.json).
 
 ## Earlier work
 
