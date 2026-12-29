@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10748](https://hexagonmath.org/2612.10748).
 
 A jury votes one member after the other, and everybody hears the earlier votes. Some members judge better than
 others. Who should speak first? S. Alpern and B. Chen studied this question in a simple model [1]. They found the
